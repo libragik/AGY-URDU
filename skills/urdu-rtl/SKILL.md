@@ -11,17 +11,24 @@ Use this skill when formatting Urdu text with proper Right-to-Left (RTL) alignme
 
 When the user asks to format an Urdu explanation, article, or documentation with clean RTL:
 
-1. **Section Containers:**
+1. **Section Containers & Explicit RTL Blocks:**
    Wrap the Urdu content in:
    ```html
    <div dir="rtl" style="text-align: right; line-height: 1.9; font-size: 15px;">
-   ... اردو متن یہاں درج کریں ...
+   <h3 dir="rtl" style="text-align: right;">۱۔ سرخی یہاں درج کریں</h3>
+   <p dir="rtl" style="text-align: right;">... اردو متن یہاں درج کریں ...</p>
+   <ul dir="rtl" style="text-align: right; padding-right: 20px;">
+   <li dir="rtl" style="text-align: right;">فہرست کا نکتہ</li>
+   </ul>
    </div>
    ```
+   - Apply explicit `dir="rtl" style="text-align: right;"` to every heading, paragraph, and list item.
+   - Use Urdu digits (`۱۔`, `۲۔`, `۳۔`) in headings and start headings with Urdu text whenever possible.
+   - Write in **standard, eloquent Urdu** (معیاری اور شستہ اردو), avoiding unnecessary English prose words.
 
 2. **Mixed Language Handling (BiDi):**
-   - Keep English words, brand names, and code tokens wrapped in:
-     `<bdi dir="ltr"><code>...</code></bdi>` or `<bdi dir="ltr">...</bdi>` or code backticks (`` `token` ``).
+   - Keep English words, brand names, numeric units (e.g., `11.84 GB`), file paths, and code tokens wrapped in:
+     `<bdi dir="ltr"><code>...</code></bdi>` or `<bdi dir="ltr">...</bdi>`.
    - Ensure numbers and punctuation adhere to the surrounding Urdu flow so sentences don't break awkwardly.
 
 3. **Code Blocks:**
